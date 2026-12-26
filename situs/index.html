@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pijar, bohlam hangat (web contoh)</title>
+<meta name="description" content="Web contoh toko bohlam. Satu untai cahaya yang berubah bentuk sepanjang halaman, dibuat dengan Three.js dan Blender.">
+<link rel="stylesheet" href="pijar.css">
+</head>
+<body>
+<canvas id="kanvas" aria-hidden="true"></canvas>
+<header>
+  <a class="merek" href="#awal" data-ke="0">Pijar</a>
+  <nav><a href="#kawat" data-ke=".34">Kawat</a><a href="#bohlam" data-ke=".61">Bohlam</a><a href="#teras" data-ke=".82">Teras</a></nav>
+  <a class="pesan" href="#teras" data-ke=".82">Pilih lampu</a>
+</header>
+<main>
+  <section id="awal" class="babak tengah" data-dari="-1" data-sampai=".075" data-tengah="0">
+    <h1>Ada yang nungguin kamu pulang</h1>
+    <p>Namanya lampu teras.</p>
+    <a class="tombol" href="#kawat" data-ke=".285">Kenalan dulu</a>
+  </section>
+  <section id="kawat" aria-label="Isi lampunya">
+    <div class="fakta" data-p=".285"><b>58 cm</b><span>Badannya cuma kawat. Di lampu 60 watt, segini panjangnya kalau diurai.</span></div>
+    <div class="fakta" data-p=".35"><b>3.422 °C</b><span>Baru meleleh di suhu segini, jadi dia kuat menyala semalaman.</span></div>
+    <div class="fakta" data-p=".415"><b>&lt; 5%</b><span>Cuma segini yang jadi cahaya. Sisanya jadi hangat.</span></div>
+  </section>
+  <section id="bohlam" class="babak kiri" data-dari=".565" data-sampai=".67" data-tengah=".61">
+    <h2>Pantesan rumah rasanya hangat</h2>
+    <p>Coba geser. Terang buat ngobrol, redup buat rebahan.</p>
+    <label class="redup"><span class="dua"><i>Rebahan</i><i>Ngobrol</i></span><input id="terang" type="range" min="0" max="100" value="100" aria-label="Terang lampu"></label>
+  </section>
+  <section id="teras" class="babak ufuk" data-dari=".785" data-sampai=".865" data-tengah=".82">
+    <h2>Satu teras nyala, satu gang ikut tenang</h2>
+    <div><p>Pasang satu malam ini, biar besok ada yang nungguin.</p>
+    <a class="tombol" href="#bohlam" data-ke=".61">Pilih lampu teras</a></div>
+  </section>
+  <section id="pulang" class="babak tengah akhir" data-dari=".972" data-sampai="2" data-tengah="1">
+    <h2>Pulang, yuk</h2>
+    <p>Lampunya sudah nyala.</p>
+  </section>
+</main>
+<div id="tirai" aria-hidden="true"></div>
+<div id="rel" aria-hidden="true"><i id="jempol"></i></div>
+<div id="jalur"></div>
+<script src="pijar.js"></script>
+</body>
+</html>

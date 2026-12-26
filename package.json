@@ -1,0 +1,13 @@
+{
+  "name": "konten-glowing-filament",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/pijar.js src/pijar.css --bundle --minify --loader:.bin=binary --loader:.glb=binary --loader:.woff2=dataurl --outdir=situs",
+    "dev": "esbuild src/pijar.js src/pijar.css --bundle --loader:.bin=binary --loader:.glb=binary --loader:.woff2=dataurl --outdir=situs --servedir=situs --serve=5248 --watch"
+  },
+  "dependencies": { "three": "0.172.0" },
+  "devDependencies": { "esbuild": "0.28.1" }
+}

@@ -1,0 +1,9 @@
+node_modules/
+situs/pijar.js
+situs/pijar.css
+__pycache__/
+*.blend
+*.blend1
+*.log
+.env*
+.DS_Store

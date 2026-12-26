@@ -1,0 +1,71 @@
+@font-face{font-family:"Familjen Grotesk";src:url(../aset/FamiljenGrotesk-normal-400-700.woff2) format("woff2");font-weight:400 700}
+:root{--malam:#000;--pijar:#fff0d9;--bara:#ff8a3c;--bulan:#8fb4ff;--abu:#a9b0bd}
+*{box-sizing:border-box;margin:0}
+html{background:var(--malam);color:var(--pijar);font:400 18px/1.5 "Familjen Grotesk",sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden}
+#jalur{height:1000vh}
+#kanvas{position:fixed;left:0;top:0;width:100%;height:100lvh;display:block}
+a{color:inherit;text-decoration:none}
+a:focus-visible,input:focus-visible{outline:2px solid var(--bara);outline-offset:4px;border-radius:6px}
+header{position:fixed;z-index:3;left:0;right:0;top:0;padding:26px 40px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;opacity:var(--buka,1)}
+.merek{font-size:26px;font-weight:700;letter-spacing:-.03em}
+nav{display:flex;gap:34px;color:#c9ced8;text-shadow:0 0 10px #000,0 0 3px #000}nav a:hover{color:var(--pijar)}
+.pesan{justify-self:end;font-weight:600}
+.pesan:hover{color:var(--bara)}
+.babak{position:fixed;z-index:2;visibility:hidden}
+h1,h2{font-weight:600;letter-spacing:-.04em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(38px,4.7vw,76px)}
+h2{font-size:clamp(36px,4.6vw,74px)}
+.babak p{color:var(--abu);max-width:34ch;font-size:clamp(17px,1.35vw,21px);line-height:1.45}
+.kata{display:inline-block;white-space:pre}
+.tengah{left:50%;top:50%;transform:translate(-50%,-50%);width:min(27vw,520px);text-align:center;display:grid;justify-items:center;gap:20px}
+.akhir{gap:10px}.akhir h2{font-size:clamp(30px,3.5vw,58px)}
+.dua{display:flex;justify-content:space-between}.dua i{font-style:normal}
+.kiri{left:7vw;top:50%;transform:translateY(-50%);width:min(33vw,540px);display:grid;gap:22px}
+.ufuk{left:7vw;right:7vw;top:23vh;display:flex;justify-content:space-between;align-items:flex-start;gap:6vw}
+.ufuk h2{width:min(46vw,760px)}.ufuk>div{display:grid;gap:20px;justify-items:start;width:min(26vw,340px)}
+.tombol{display:inline-block;background:var(--pijar);color:#1a0d04;font-weight:600;padding:13px 24px;border-radius:99px;transition:background .2s}
+.tombol:hover{background:var(--bara)}
+.fakta{position:fixed;left:0;top:0;z-index:2;width:270px;visibility:hidden;will-change:transform}
+.fakta b{display:block;font-size:64px;font-weight:600;letter-spacing:-.045em;line-height:1}
+.fakta span{display:block;color:var(--abu);margin-top:10px;font-size:19px;line-height:1.35}
+.redup{display:grid;gap:12px;font-weight:600;max-width:320px}
+input[type=range]{appearance:none;width:100%;height:30px;background:none;cursor:grab}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--bara) var(--isi,100%),#333842 0)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:var(--pijar);box-shadow:0 0 24px rgb(255 138 60/calc(var(--isi-n,1)*.9))}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:#333842}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:var(--pijar)}
+#tirai{position:fixed;z-index:1;inset:auto 0 0;height:62%;pointer-events:none;opacity:0;background:linear-gradient(transparent,rgb(0 0 0/.86) 46%,#000)}
+input[type=range]{touch-action:pan-y}
+/* layar berdiri: tablet dan HP. Benda di atas, teks di bawah */
+@media(max-aspect-ratio:1/1){
+ header{padding:max(22px,env(safe-area-inset-top)) clamp(20px,5vw,44px) 22px}
+ .pesan{padding:10px 0}
+ .tengah{width:min(56vw,460px)}
+ h1{font-size:clamp(31px,6.6vw,58px)}h2{font-size:clamp(34px,7vw,62px)}
+ .akhir h2{font-size:clamp(28px,6vw,52px)}
+ .babak p{font-size:clamp(17px,2.4vw,22px)}
+ .kiri{left:clamp(20px,5vw,44px);right:clamp(20px,5vw,44px);width:auto;max-width:620px;top:auto;bottom:max(6svh,env(safe-area-inset-bottom));transform:none;gap:16px}
+ .redup{max-width:none}
+ .ufuk{left:clamp(20px,5vw,44px);right:clamp(20px,5vw,44px);top:15svh;flex-direction:column;gap:20px}
+ .ufuk h2,.ufuk>div{width:auto;max-width:620px}
+ .fakta{width:min(78vw,440px)}
+ .fakta b{font-size:clamp(56px,12vw,96px)}.fakta span{font-size:clamp(18px,2.6vw,23px)}
+}
+@media(max-width:600px){header{grid-template-columns:1fr auto}nav{display:none}}
+/* HP rebah */
+@media(max-height:520px) and (min-aspect-ratio:1/1){
+ header{padding:14px max(24px,env(safe-area-inset-left))}
+ html{font-size:15px}
+ h1{font-size:25px}h2{font-size:30px}.akhir h2{font-size:22px}
+ .babak p{font-size:15px}.tengah{gap:9px;width:27vw}.kiri{gap:10px;left:max(5vw,env(safe-area-inset-left));width:38vw}
+ .tombol{padding:10px 18px}.akhir p{display:none}
+ .fakta{width:190px}.fakta b{font-size:38px}.fakta span{font-size:14px;margin-top:6px}
+ .ufuk{top:20vh}
+}
+
+/* penanda posisi gulir */
+html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
+#rel{position:fixed;right:9px;top:12px;bottom:12px;width:5px;z-index:4;pointer-events:none}
+#jempol{display:block;width:5px;height:max(64px,11vh);border-radius:3px;background:rgb(255 244 228/.55)}
+@media (pointer:coarse){#rel{display:none}}
